@@ -2,15 +2,17 @@
 set -eu
 trap 'rm -f lcov-all.info lcov-filtered.info' EXIT
 
-rm -f src/*_test.gcda src/*_test.gcno
+rm -f src/*_test.gcda src/*_test.gcno test/*_test.gcda test/*_test.gcno
 
 lcov -c -no-external \
     -d . \
-    -b src \
+    -b . \
     -o lcov-all.info
 
 lcov --remove lcov-all.info -o lcov-filtered.info \
-    '*/optparse.c'
+    '*/optparse.c' \
+    '*/test/*_test.c' \
+    '*/src/*_test.c'
 
 # Normalize runner workspace paths so Coveralls-Finish resolves SF: entries across OSes
 PREFIX="SF:$(pwd -P)/" awk '

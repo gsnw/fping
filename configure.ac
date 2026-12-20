@@ -98,7 +98,7 @@ AS_IF([test "x$enable_debug" = "xyes"], [
 AC_ARG_ENABLE([werror],
   AS_HELP_STRING([--enable-werror], [Treat compiler warnings as errors @<:@default=no@:>@]), [enable_werror=$enableval], [enable_werror=no])
 
-AM_INIT_AUTOMAKE([-Wall -Werror foreign])
+AM_INIT_AUTOMAKE([-Wall -Werror foreign subdir-objects])
 AM_MAINTAINER_MODE
 
 AC_CONFIG_HEADERS([src/config.h])
@@ -220,6 +220,7 @@ AC_SUBST([WARN_CFLAGS])
 
 AC_CONFIG_FILES([Makefile
                  doc/Makefile
-                 src/Makefile])
+                 src/Makefile
+                 test/Makefile])
 
 AC_OUTPUT
